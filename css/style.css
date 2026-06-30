@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+
+/* --- Reset & Base Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Crucial for reliable padding/width scaling */
+    font-family: 'Hanken Grotesk', sans-serif;
+}
+
+body {
+    overflow-x: hidden;
+    background-color: #f8f9fa; /* Light, clean backdrop for the app */
+}
+
+/* --- Navbar Styling --- */
+nav.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1a1a1a; /* Darker, premium matte-black look */
+    height: 80px;              /* Standard professional height */
+    width: 100%;
+    padding: 0 5%;             /* Dynamic spacing instead of hardcoded 100px margins */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.navbar .logo h1 {
+    font-size: 28px;           /* Cleaner, un-bloated desktop size */
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+/* --- Desktop Menu --- */
+.navbar ul.links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 8px;                  /* Generates spacing natively between items */
+}
+
+.navbar .links li a {
+    font-size: 16px;
+    font-weight: 500;
+    color: #b3b3b3;            /* Soft muted gray for resting state */
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+/* Elegant, interactive hover states */
+.navbar .links li a:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08); 
+}
+
+/* --- Interactive Menu Icons --- */
+.menu_open,
+.menu_close {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #ffffff;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.menu_open:hover,
+.menu_close:hover {
+    opacity: 0.8;
+}
+
+/* --- Mobile Responsiveness (< 768px) --- */
+@media (max-width: 768px) {
+    nav.navbar {
+        height: 70px;
+        padding: 0 24px;
+    }
+
+    .navbar .logo h1 {
+        font-size: 24px;
+    }
+
+    .menu_open {
+        display: block;
+    }
+
+    /* Slick Slide-Out Sidebar Configuration */
+    .navbar ul.links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 270px;
+        height: 100vh;
+        background: #111111;   /* Solid high-contrast drawer color */
+        flex-direction: column;
+        align-items: flex-start; /* Left-aligned list items look more natural */
+        justify-content: flex-start;
+        padding: 90px 24px 24px 24px;
+        gap: 16px;
+        box-shadow: -5px 0 25px rgba(0, 0, 0, 0.3);
+        transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1); /* Snappy easing */
+        z-index: 999;
+    }
+
+    .navbar ul.links.active {
+        right: 0;
+    }
+
+    .menu_close {
+        display: block;
+        position: absolute;
+        top: 20px;
+        right: 24px;
+    }
+
+    .navbar .links li {
+        width: 100%;          /* Allows full-width links in vertical stacks */
+    }
+
+    .navbar .links li a {
+        display: block;
+        font-size: 18px;
+        width: 100%;
+        color: #e0e0e0;
+    }
+}
